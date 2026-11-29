@@ -36,7 +36,7 @@ namespace OpenMBV {
 // we use none signaling (quiet) NaN values for double in OpenMBVC++Interface -> Throw compile error if these do not exist.
 static_assert(numeric_limits<double>::has_quiet_NaN, "This platform does not support quiet NaN for double.");
 
-Object::Object() : name("NOTSET"), enableStr("true"), boundingBoxStr("false"), ID(""), environmentStr("false") {
+Object::Object() : name("NOTSET"), enableStr("true"), boundingBoxStr("false"), skipInViewAllStr("false"), ID(""), environmentStr("false") {
 }
 
 Object::~Object() = default;
@@ -63,6 +63,9 @@ void Object::initializeUsingXML(DOMElement *element) {
   if(E(element)->hasAttribute("environment") && 
      (E(element)->getAttribute("environment")=="true" || E(element)->getAttribute("environment")=="1"))
     setEnvironment(true);
+  if(E(element)->hasAttribute("skipInViewAll") && 
+     (E(element)->getAttribute("skipInViewAll")=="true" || E(element)->getAttribute("skipInViewAll")=="1"))
+    setSkipInViewAll(true);
 
   DOMProcessingInstruction *ID = E(element)->getFirstProcessingInstructionChildNamed("OPENMBV_ID");
   if(ID)
@@ -90,6 +93,8 @@ DOMElement *Object::writeXMLFile(DOMNode *parent) {
     DOMProcessingInstruction *id=doc->createProcessingInstruction(u"OPENMBV_ID", X()%ID);
     e->insertBefore(id, nullptr);
   }
+  if(skipInViewAllStr!="false")
+    E(e)->setAttribute("skipInViewAll", skipInViewAllStr);
   return e;
 }
 

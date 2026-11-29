@@ -51,7 +51,7 @@ namespace OpenMBV {
     friend class Group;
     protected:
       std::string name;
-      std::string enableStr, boundingBoxStr;
+      std::string enableStr, boundingBoxStr, skipInViewAllStr;
       std::string ID; // Note: the ID is metadata and stored as a processing instruction in XML
       std::string environmentStr;
       std::weak_ptr<Group> parent;
@@ -73,6 +73,11 @@ namespace OpenMBV {
       void setBoundingBox(bool bbox) { boundingBoxStr=(bbox)?"true":"false"; }
 
       bool getBoundingBox() { return boundingBoxStr=="true"?true:false; }
+
+      /** Skip this object by view all calls (default false) */
+      void setSkipInViewAll(bool skip) { skipInViewAllStr=(skip)?"true":"false"; }
+
+      bool getSkipInViewAll() { return skipInViewAllStr=="true"?true:false; }
 
       /** Set the name of this object */
       void setName(const std::string& name_) { name=name_; }

@@ -66,6 +66,7 @@
     <xs:attribute name="enable" type="pv:booleanFullEval"/>
     <xs:attribute name="boundingBox" type="pv:booleanFullEval"/>
     <xs:attribute name="environment" type="pv:booleanFullEval"/>
+    <xs:attribute name="skipInViewAll" type="pv:booleanFullEval"/>
   </xs:complexType> 
 
   <xs:element name="Group" substitutionGroup="Object" type="GroupType"/>

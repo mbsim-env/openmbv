@@ -361,7 +361,7 @@ class DLL_PUBLIC MainWindow : public QMainWindow, virtual public fmatvec::Atom {
 
     QToolBar* getSceneViewToolBar() { return sceneViewToolBar; }
     QMenu* getSceneViewMenu() { return sceneViewMenu; }
-    void viewAllSlot() { glViewer->viewAll(); }
+    void viewAllSlot();
     void repackFile();
     void showSettingsDialog();
 

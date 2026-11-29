@@ -158,6 +158,7 @@ MainWindow::MainWindow(list<string>& arg) : enableFullScreen(false), deltaTime(0
   // init user engines
   SepNoPickNoBBox::initClass();
   SepNoPick::initClass();
+  SepNoBBoxForCalls::initClass();
   BaseColorHeavyOverride::initClass();
   SoTransposeEngine::initClass();
   DecomposeArray1fToVec3fEngine::initClass();
@@ -2807,6 +2808,12 @@ void MainWindow::setNearPlaneValue(float value) {
   else
     glViewer->setAutoClippingStrategy(SoQtMyViewer::VARIABLE_NEAR_PLANE, nearPlaneValue);
   frameNode->index.touch();
+}
+
+void MainWindow::viewAllSlot() {
+  SepNoBBoxForCalls::setCall(1);
+  glViewer->viewAll();
+  SepNoBBoxForCalls::setCall(0);
 }
 
 void MainWindow::repackFile() {

@@ -40,8 +40,9 @@ static_assert(numeric_limits<double>::has_quiet_NaN, "This platform does not sup
 
 map<SoNode*, Object*> Object::objectMap;
 
-Object::Object(const std::shared_ptr<OpenMBV::Object> &obj, QTreeWidgetItem *parentItem, SoGroup *soParent, int ind) :  drawThisPath(true),
-               properties(nullptr), clone(nullptr) {
+Object::Object(const std::shared_ptr<OpenMBV::Object> &obj, QTreeWidgetItem *parentItem, SoGroup *soParent, int ind) :
+  drawThisPath(true), properties(nullptr), clone(nullptr) {
+
   bool isClone=false;
   if(ind<=-2) { // a ind <=-2 means that this is a cloned object
     isClone=true; // marke this object as a clone
@@ -54,14 +55,19 @@ Object::Object(const std::shared_ptr<OpenMBV::Object> &obj, QTreeWidgetItem *par
   else
     parentItem->insertChild(ind, this); // insert at position ind
   setFlags(flags() | Qt::ItemIsEditable);
-  
+
   // craete so basics (Separator)
   soSwitch=new SoSwitch;
   soParent->addChild(soSwitch); // parent so
   soSwitch->ref();
-  soSep=new SoSeparator;
+  soSep=new SepNoBBoxForCalls;
   objectMap.emplace(soSep, this);
   soSwitch->addChild(soSep);
+  if(obj->getSkipInViewAll()) {
+    skipInViewAllIdx = soSep->skipCalls.getNum();
+    soSep->skipCalls.setNum(skipInViewAllIdx+1);
+    soSep->skipCalls.set1Value(skipInViewAllIdx, 1);
+  }
 
   updateEnable();
 
@@ -172,6 +178,16 @@ void Object::createProperties() {
     connect(boundingBoxEditor, &BoolEditor::stateChanged, this, [this](bool b){
       nodeSensorAttach(b);
       static_cast<Object*>(properties->getParentObject())->setBoundingBox(b);
+    });
+
+    auto *skipInViewAllEditor=new BoolEditor(properties, QIcon(), "Skip in view-all", "Object::skipInViewAll", false);
+    skipInViewAllEditor->setOpenMBVParameter(object, &OpenMBV::Object::getSkipInViewAll, &OpenMBV::Object::setSkipInViewAll);
+    connect(skipInViewAllEditor, &BoolEditor::stateChanged, this, [this](bool b){
+      if(skipInViewAllIdx==-1) {
+        skipInViewAllIdx = soSep->skipCalls.getNum();
+        soSep->skipCalls.setNum(skipInViewAllIdx+1);
+      }
+      soSep->skipCalls.set1Value(skipInViewAllIdx, b ? 1 : -1); // use -1 instead of removing this index from the list of int
     });
   }
 }

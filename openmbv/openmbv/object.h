@@ -20,6 +20,7 @@
 #ifndef _OPENMBVGUI_OBJECT_H_
 #define _OPENMBVGUI_OBJECT_H_
 
+#include "SoSpecial.h"
 #include "openmbvcppinterface/object.h"
 #include <fmatvec/atom.h>
 #include <QTreeWidgetItem>
@@ -54,7 +55,7 @@ class Object : public QObject, public QTreeWidgetItem, virtual public fmatvec::A
   protected:
     std::shared_ptr<OpenMBV::Object> object;
     SoSwitch *soSwitch;
-    SoSeparator *soSep;
+    SepNoBBoxForCalls *soSep;
     bool drawThisPath;
     SoSwitch *soBBoxSwitch;
     SoSeparator *soBBoxSep;
@@ -90,6 +91,7 @@ class Object : public QObject, public QTreeWidgetItem, virtual public fmatvec::A
     void replaceBBoxHighlight();
     bool isCloneToBeDeleted { false };
     SoPath *sceneRootToSoSepPath { nullptr };
+    int skipInViewAllIdx { -1 };
 };
 
 }
