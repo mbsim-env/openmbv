@@ -48,7 +48,7 @@ DOMElement* Body::writeXMLFile(DOMNode *parent) {
     E(e)->setAttribute("drawMethod", dm);
   if(pointSize!=0)
     E(e)->setAttribute("pointSize", pointSize);
-  if(pointSize!=0)
+  if(lineWidth!=0)
     E(e)->setAttribute("lineWidth", lineWidth);
   return e;
 }
