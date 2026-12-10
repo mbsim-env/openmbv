@@ -119,7 +119,7 @@ class DLL_PUBLIC MainWindow : public QMainWindow, virtual public fmatvec::Atom {
     SoCalculator *cursorScaleE;
     SoAlphaTest *mouseCursorSizeField;
     QPushButton *disableStereo;
-    bool cameraLoaded { false };
+    bool skipViewAll { false };
     bool autoExit;
     std::string exportandexit;
     std::string winst;

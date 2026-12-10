@@ -840,11 +840,15 @@ MainWindow::MainWindow(list<string>& arg) : enableFullScreen(false), deltaTime(0
 
   // camera position
   string cameraFile;
-  if((i=std::find(arg.begin(), arg.end(), "--camera"))!=arg.end()) {
+  list<string>::iterator i_;
+  if((i =std::find(arg.begin(), arg.end(), "--camera"   ))!=arg.end() ||
+     (i_=std::find(arg.begin(), arg.end(), "--cameraori"))!=arg.end() ) {
+    if(i==arg.end())
+      i = i_;
     i2=i; i2++;
     cameraFile=*i2;
+    skipViewAll = *i == "--camera";
     arg.erase(i); arg.erase(i2);
-    cameraLoaded = true;
   }
 
   // head light
@@ -931,7 +935,7 @@ MainWindow::MainWindow(list<string>& arg) : enableFullScreen(false), deltaTime(0
       waitForAutoExit.erase("MainWindow::openFile::"+fn); // only needed for --autoExit
     }
     // viewAllSlot is further delayed to ensure that the scence graph if fully build and update before viewAllSlot is called
-    if(!cameraLoaded)
+    if(!skipViewAll)
       QTimer::singleShot(0, [this](){
         viewAllSlot();
       });
@@ -1303,7 +1307,7 @@ void MainWindow::openFileDialog() {
   for(int i=0; i<files.size(); i++)
     openFile(files[i].toStdString());
   // if the first file is loaded -> call viewAllSlot, but delayed
-  if(firstFile && !cameraLoaded)
+  if(firstFile && !skipViewAll)
     // viewAllSlot is delayed (two times, since openFileDialog is a slot itself) to ensure that the scence graph if fully build and update before viewAllSlot is called
     QTimer::singleShot(0, [this](){
       QTimer::singleShot(0, [this](){
@@ -2691,7 +2695,7 @@ void MainWindow::dropEvent(QDropEvent *event) {
     }
   }
   // viewAllSlot is delayed (two times, since openFileDialog is a slot itself) to ensure that the scence graph if fully build and update before viewAllSlot is called
-  if(!cameraLoaded)
+  if(!skipViewAll)
     QTimer::singleShot(0, [this](){
       QTimer::singleShot(0, [this](){
         viewAllSlot();

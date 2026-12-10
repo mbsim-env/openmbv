@@ -89,7 +89,7 @@ int main(int argc, char *argv[]) {
     arg.erase(i2);
   }
   SetCurrentPath currentPath(newCurrentPath);
-  for(auto a : {"--winst", "--camera", "--headlight"})
+  for(auto a : {"--winst", "--camera", "--cameraori", "--headlight"})
     if(auto i=std::find(arg.begin(), arg.end(), a); i!=arg.end()) {
       auto i2=i; i2++;
       *i2=currentPath.adaptPath(*i2).string();
@@ -120,7 +120,7 @@ int main(int argc, char *argv[]) {
         <<"Licensed under the GNU Lesser General Public License (LGPL)"<<endl
         <<""<<endl
         <<"Usage: openmbv [-h|--help] [-v|--verbose] [--play|--lastframe] [--speed <factor>]"<<endl
-        <<"               [--winst <file>] [--camera <file>] [--fullscreen]"<<endl
+        <<"               [--winst <file>] [--camera <file>|--cameraori <file>] [--fullscreen]"<<endl
         <<"               [--exportandexit <file>]"<<endl
         <<"               [--headlight <file>]"<<endl
         <<"               [-C <dir/file>|--CC]"<<endl
@@ -136,6 +136,7 @@ int main(int argc, char *argv[]) {
         <<"--exportandexit    Export the current 3D scene as PNG and exit"<<endl
         <<"--camera           Load the given camera file (*.iv)"<<endl
         <<"                   (Must be of type OrthographicCamera or PerspectiveCamera)"<<endl
+        <<"--cameraori        Like --camera but apply view all afterwards (=use only orientation of camera)"<<endl
         // 12345678901234567890123456789012345678901234567890123456789012345678901234567890
         <<"--headlight        Load the given head light file (*.iv)"<<endl
         <<"                   (Must be of type DirectionalLight)"<<endl

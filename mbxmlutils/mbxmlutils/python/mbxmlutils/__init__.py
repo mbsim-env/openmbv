@@ -321,6 +321,10 @@ class MassValues():
     """Print the mass values"""
     inertiaStr = numpy.array2string(self.inertia).replace("\n", "")
     return f'MassValues(mass={self.mass}, com={self.com}, inertia={inertiaStr})'
+  def toDict(self):
+    """Represent the mass values as a dict.
+    This dict can be used to construct the class again using MassValues(**dict)"""
+    return {"mass": self.mass, "com": self.com.tolist(), "inertia": self.inertia.tolist()}
   def copy(self):
     """Deep copy the mass values instance"""
     return MassValues(mass=self.mass, com=self.com, inertia=self.inertia)
