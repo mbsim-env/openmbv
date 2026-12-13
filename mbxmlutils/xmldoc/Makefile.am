@@ -8,8 +8,8 @@ http___www_mbsim-env_de_MBXMLUtils/index.html: ../mbxmlutils/measurement.xml mea
 	@XALAN@ -o $$DIR/index.html -p DATETIME "'$$(date -u +%FT%TZ)'" $(srcdir)/../mbxmlutils/measurement.xml $(srcdir)/measurementToHtml.xsl || exit 1; \
 	sed -i -re "s/ xmlns:[^ ]+ *= *\"[^\"]+\"//g" $$DIR/index.html || exit 1
 	RET=0; \
-	$(prefix)/share/fmatvec/checkHtml/checkHtml.sh http___www_mbsim-env_de_MBXMLUtils/index.html || RET=1; \
-	$(prefix)/share/fmatvec/checkHtml/checkMathJax.sh http___www_mbsim-env_de_MBXMLUtils/index.html || RET=1; \
+	cmake -P $(prefix)/share/fmatvec/checkHtml/checkHtml.cmake http___www_mbsim-env_de_MBXMLUtils/index.html || RET=1; \
+	cmake -P $(prefix)/share/fmatvec/checkHtml/checkMathJax.cmake http___www_mbsim-env_de_MBXMLUtils/index.html || RET=1; \
 	test $$RET -ne 0 && exit 1 || exit 0
 
 install-data-local: http___www_mbsim-env_de_MBXMLUtils/index.html

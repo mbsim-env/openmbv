@@ -100,8 +100,8 @@ echo "DONE"
 
 echo "Check HTML documentation"
 RET=0
-$prefix/share/fmatvec/checkHtml/checkHtml.sh $HTMLDIR/index.html || RET=1
-$prefix/share/fmatvec/checkHtml/checkMathJax.sh $HTMLDIR/index.html || RET=1
+cmake -P $prefix/share/fmatvec/checkHtml/checkHtml.cmake $HTMLDIR/index.html || RET=1
+cmake -P $prefix/share/fmatvec/checkHtml/checkMathJax.cmake $HTMLDIR/index.html || RET=1
 test $RET -ne 0 && exit 1
 echo "DONE"
 
