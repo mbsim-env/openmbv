@@ -2815,9 +2815,9 @@ void MainWindow::setNearPlaneValue(float value) {
 }
 
 void MainWindow::viewAllSlot() {
-  SepNoBBoxForCalls::setCall(1);
+  SepNoBBoxForCalls::setCall(1); // 1 is the viewAll call
   glViewer->viewAll();
-  SepNoBBoxForCalls::setCall(0);
+  SepNoBBoxForCalls::setCall(0); // 0 is the viewAll call
 }
 
 void MainWindow::repackFile() {

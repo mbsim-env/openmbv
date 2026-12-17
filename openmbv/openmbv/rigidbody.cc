@@ -50,7 +50,9 @@ RigidBody::RigidBody(const std::shared_ptr<OpenMBV::Object> &obj, QTreeWidgetIte
   // path
   soPathSwitch=new SoSwitch;
   soSep->addChild(soPathSwitch);
-  auto *pathSep=new SoSeparator;
+  auto *pathSep=new SepNoBBoxForCalls;
+  pathSep->skipCalls.setNum(1);
+  pathSep->skipCalls.set1Value(0, 1); // 1 is the viewAll call
   soPathSwitch->addChild(pathSep);
   auto *col=new SoBaseColor;
   col->rgb.setValue(0, 1, 0);

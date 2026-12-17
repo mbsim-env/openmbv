@@ -187,7 +187,7 @@ void Object::createProperties() {
         skipInViewAllIdx = soSep->skipCalls.getNum();
         soSep->skipCalls.setNum(skipInViewAllIdx+1);
       }
-      soSep->skipCalls.set1Value(skipInViewAllIdx, b ? 1 : -1); // use -1 instead of removing this index from the list of int
+      soSep->skipCalls.set1Value(skipInViewAllIdx, b ? 1 : -1); // use -1 instead of removing this index from the list of int // 1 is the viewAll call
     });
   }
 }
